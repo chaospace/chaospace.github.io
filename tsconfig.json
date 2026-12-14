@@ -13,6 +13,7 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "downlevelIteration": true,
+    "ignoreDeprecations": "6.0",
     "strictPropertyInitialization":false,
     "jsx": "preserve",
     "incremental": true,

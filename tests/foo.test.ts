@@ -54,7 +54,7 @@ describe.skip("비례식", () => {
     });
 });
 
-describe("팩토리얼", () => {
+describe.skip("팩토리얼", () => {
     it("팩토리얼 함수 기본 구성", () => {
         const factorial = (n: number) => {
             let result = 1;
@@ -70,5 +70,31 @@ describe("팩토리얼", () => {
         expect(factorial(1)).toEqual(1);
         expect(factorial(2)).toEqual(2);
         expect(factorial(3)).toEqual(6);
+    });
+});
+
+describe('오류값 학습 테스트', () => {
+    it.skip("에러값을 통한 학습", () => {
+        let parameter = 0.1;
+        let target = 1.0;
+        let result: [error: number, progress: number][] = [];
+        for (let i = 0; i < 2; i++) {
+            let error = target - parameter;
+            parameter += 0.05 * error;
+            result.push([error, parameter]);
+        }
+        console.log('result', result);
+    });
+
+    it("에러값을 통한 학습", () => {
+        let parameter = 0.1;
+        let target = 0;
+        let result: [error: number, progress: number][] = [];
+        for (let i = 0; i < 10; i++) {
+            let error = target - parameter;
+            parameter += 0.05 * error;
+            result.push([error, parameter]);
+        }
+        console.log('result', result);
     });
 });
